@@ -147,6 +147,21 @@
   <aside>There are two sides. Elodie built the buyer: the Receipts wallet. I built the shop: the codemod engine. It upgrades old ethers version 5 code to version 6 and delivers it as a pull request. You can open both right now from these links.</aside>
 </section>
 
+<!-- 4b · The codemod -->
+<section class="slide alt">
+  <div class="eyebrow">The shop, the codemod</div>
+  <h2>It rewrites what it can prove. It flags the rest.</h2>
+  <div class="row" style="gap:28px">
+    <div class="card grow"><div class="eyebrow" style="margin-bottom:12px">Before · ethers v5</div><pre style="margin:0;font:26px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap">const fee = amount.mul(feeBps).div(10000);</pre></div>
+    <div class="card grow"><div class="eyebrow" style="margin-bottom:12px">After · ethers v6</div><pre style="margin:0;font:26px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap">const fee = amount * BigInt(feeBps) / BigInt(10000);</pre></div>
+  </div>
+  <div class="row" style="margin-top:36px">
+    <div class="card grow"><h3>11 transforms · 261 tests</h3><p>Where it can’t be sure, it leaves a TODO instead of guessing.</p></div>
+    <div class="card grow"><h3>On Uniswap v3-periphery</h3><p>29 files changed, 95 TODOs, no crashes. Files that use <code>require("ethers")</code> are skipped.</p></div>
+  </div>
+  <aside>This is what the shop sells. The codemod rewrites ethers version 5 code to version 6 where it can prove the change is right, like this fee line moving from BigNumber methods to native BigInt. It has 11 transforms and 261 tests. Where it can’t be sure, it leaves a TODO for a person. On Uniswap’s v3-periphery it changed 29 files, left 95 TODOs and did not crash. Files that load ethers with require are skipped.</aside>
+</section>
+
 <!-- 5 · Flow -->
 <section class="slide alt">
   <div class="eyebrow">How one purchase works</div>
@@ -176,7 +191,7 @@
     <ol class="demo grow">
       <li><span class="num">1</span><p><a href="https://402found-wallet.vercel.app/ws/home" target="_blank">Overview</a>: how much is left this month, and every receipt.</p></li>
       <li><span class="num">2</span><p><a href="https://402found-wallet.vercel.app/ws/rules" target="_blank">Rules</a>: one sentence, and what the wallet enforces.</p></li>
-      <li><span class="num">3</span><p><a href="https://402found-wallet.vercel.app/ws/settings" target="_blank">Settings</a>: enter the demo code <span class="code">402found-judges</span></p></li>
+      <li><span class="num">3</span><p><a href="https://402found-wallet.vercel.app/ws/settings" target="_blank">Settings</a>: enter the demo code the presenter gives you</p></li>
       <li><span class="num">4</span><p><a href="https://402found-wallet.vercel.app/ws/job" target="_blank">Codemod job</a>: press “Run the codemod job” and watch both sides.</p></li>
       <li><span class="num">5</span><p>From the receipt, open the pull request and the Stellar transaction.</p></li>
       <li><span class="num">6</span><p><a href="https://402found-wallet.vercel.app/ws" target="_blank">Assistant</a>: ask “What did my agent buy?”</p></li>
@@ -189,7 +204,7 @@
       <p style="font-size:20px">Each run spends 5 test cents and opens a real pull request on our demo repo. Looking around is free.</p>
     </div>
   </div>
-  <aside>Now the live demo. Open the overview: Lina’s agent has some cents left this month. Open Rules: the sentence, and the numbers the wallet enforces. In Settings, type the demo code 402found-judges. Then open Codemod job and press Run. Left is the wallet, right is my engine. You will see the 402 price, the three rules pass, the signature, the codemod running, the pull request, and the payment settled. Click the pull request and the transaction to show they are real. If the internet is slow, switch to the next slide, which shows the same run.</aside>
+  <aside>Now the live demo. Open the overview: Lina’s agent has some cents left this month. Open Rules: the sentence, and the numbers the wallet enforces. In Settings, type the demo code, which I share in the chat. Then open Codemod job and press Run. Left is the wallet, right is my engine. You will see the 402 price, the three rules pass, the signature, the codemod running, the pull request, and the payment settled. Click the pull request and the transaction to show they are real. If the internet is slow, switch to the next slide, which shows the same run.</aside>
 </section>
 
 <!-- 7 · Both sides screenshot -->
@@ -217,14 +232,14 @@
 <!-- 9 · Safety -->
 <section class="slide alt">
   <div class="eyebrow">Safe in layers</div>
-  <h2>Even if one layer fails, the money stays safe.</h2>
+  <h2>Three layers. Each one limits what can be lost.</h2>
   <div class="row">
     <div class="card layer grow"><h3>Rules in code</h3><p>Budget, cap per payment and allowed shops are checked in code before any signature. No AI model in the payment step.</p></div>
     <div class="card layer k grow"><h3>An allowance on Stellar</h3><p>The owner grants a monthly allowance on the USDC contract itself. It ends with the month. Past it, Stellar refuses the refill, even if our app had a bug.</p></div>
     <div class="card layer g grow"><h3>Paid only on delivery</h3><p>The shop settles only after the pull request is open. A failed or timed-out job is never charged, and retries return the same job.</p></div>
   </div>
   <p style="margin-top:30px">See the allowance and its records on <a href="https://402found-wallet.vercel.app/ws/pay" target="_blank">Pay a service</a>.</p>
-  <aside>Safety comes in three layers. One: the rules are checked in code, with no model involved. Two: the allowance also lives on Stellar itself, on the USDC contract, and it expires at the end of the month, so even a bug in our app cannot spend more. Three: my engine only settles after it has delivered the pull request.</aside>
+  <aside>Safety comes in three layers. One: the rules are checked in code, with no model involved. Two: the allowance also lives on Stellar itself, on the USDC contract, and it expires at the end of the month, so even a bug in our app cannot refill the agent past that allowance. The most the agent can hold is a small float. Three: my engine only settles after it has delivered the pull request.</aside>
 </section>
 
 <!-- 10 · Built with -->
@@ -263,15 +278,14 @@
         Wallet · <a href="https://402found-wallet.vercel.app" target="_blank">402found-wallet.vercel.app</a><br>
         Engine · <a href="https://four02found-engine.onrender.com" target="_blank">four02found-engine.onrender.com</a><br>
         Video · <a href="https://youtu.be/1BqJvxQohkI" target="_blank">youtu.be/1BqJvxQohkI</a><br>
-        Code · <a href="https://github.com/Chinyereee/x402-Agent" target="_blank">github.com/Chinyereee/x402-Agent</a><br>
-        Demo code · <span class="code">402found-judges</span>
+        Code · <a href="https://github.com/Chinyereee/x402-Agent" target="_blank">github.com/Chinyereee/x402-Agent</a>
       </p>
       <p style="margin-top:18px">Team 402 Found · Elodie Liu and Chinyere John-Nnah</p>
     </div>
     <img class="art" src="/deck/i8.jpg" alt="Nera smiles as a coin drops into a porcelain bowl in her shop" style="width:690px;height:388px;margin-left:auto">
   </div>
   <p class="notice" style="position:absolute;left:104px;right:104px;bottom:28px">“Stellar” is a trademark of the Stellar Development Foundation. All rights reserved. This is independent software, not affiliated with, sponsored or endorsed by the Stellar Development Foundation.</p>
-  <aside>Thank you. Every line you saw came from a real payment on Stellar testnet. All the links are here, including the demo code, so you can try it after the session. We are happy to take questions.</aside>
+  <aside>Thank you. Every line you saw came from a real payment on Stellar testnet. All the links are here, so you can try it after the session; ask us for the demo code. We are happy to take questions.</aside>
 </section>
 
 </div>

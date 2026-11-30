@@ -8,6 +8,15 @@ import { useEffect, useRef } from "react";
 export function FallingGold() {
   const ref = useRef<HTMLCanvasElement>(null);
 
+  // If React re-renders the page after a hydration mismatch, <html> loses data-theme; put it back.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!root.dataset.theme) {
+      let t = "dark";
+      try { t = localStorage.getItem("theme") || "dark"; } catch {}
+      root.dataset.theme = t;
+    }
+  }, []);
   useEffect(() => {
     const c = ref.current;
     if (!c) return;

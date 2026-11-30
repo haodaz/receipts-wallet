@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>402 Found · Pitch</title>
+<link rel="icon" href="/porcelain/star.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  402 Found pitch deck for EmpowerHer Demo Day (5-minute pitch + 2-minute demo).
+  Cover + 10 slides, 1600×900 scaled to the window. Keys: → / Space next, ← back, N speaker notes, F full screen.
+  Starry-night look of the live wallet: deep indigo, gold edges, falling gold dust.
+-->
+<style>
+  :root {
+    --bg: #0A0F2A; --bg2: #0D1433; --card: rgba(255,255,255,.045); --line: rgba(217,184,108,.32);
+    --ink: #EEF1FC; --soft: #B7BEDA; --mute: #8C94B6;
+    --gold: #E6C77E; --gold-deep: #D9B86C; --blue: #8EA2FF; --green: #8FDB6B; --red: #FF8A8A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #04071A; font-family: Inter, Arial, sans-serif; color: var(--ink); }
+  body { overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; padding: 84px 104px; display: none; flex-direction: column; overflow: hidden; border-radius: 8px;
+    background: radial-gradient(1100px 600px at 85% -10%, rgba(91,116,240,.28), transparent 60%),
+                radial-gradient(900px 500px at -10% 110%, rgba(217,184,108,.14), transparent 60%), var(--bg);
+    box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .slide.on { display: flex; animation: in .4s ease both; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+  .eyebrow { font-size: 19px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 66px; line-height: 1.08; }
+  h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 58px; line-height: 1.1; margin-bottom: 34px; }
+  h3 { font-size: 27px; font-weight: 600; margin-bottom: 10px; color: var(--ink); }
+  p, li { font-size: 25px; line-height: 1.45; color: var(--soft); }
+  a { color: var(--gold); text-decoration: none; border-bottom: 2px solid rgba(230,199,126,.3); }
+  a:hover { border-bottom-color: var(--gold); }
+  .row { display: flex; gap: 30px; }
+  .grow { flex: 1; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .art { border-radius: 22px; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 0 40px rgba(217,184,108,.12); }
+  .shot { border-radius: 14px; border: 1px solid var(--line); object-fit: contain; background: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+  .foot { position: absolute; left: 104px; right: 104px; bottom: 34px; display: flex; justify-content: space-between; font-size: 17px; color: var(--mute); }
+  .big { font-family: Fraunces, Georgia, serif; font-size: 40px; line-height: 1.25; color: var(--ink); }
+  .num { font-family: Fraunces, Georgia, serif; font-size: 88px; line-height: 1; color: var(--gold); }
+  .shimmer { background: linear-gradient(100deg, #E6C77E 20%, #FFF3CF 40%, #E6C77E 60%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sh 6s linear infinite; }
+  @keyframes sh { to { background-position: -200% 0; } }
+  .flow { display: flex; align-items: stretch; gap: 10px; }
+  .step { flex: 1; background: var(--card); border: 1px solid rgba(170,185,255,.18); border-radius: 16px; padding: 20px 10px; text-align: center; }
+  .step b { display: block; font-size: 24px; }
+  .step span { display: block; font-size: 17px; color: var(--mute); margin-top: 6px; }
+  .step.k { border-color: var(--line); background: rgba(217,184,108,.1); }
+  .step.g { border-color: rgba(143,219,107,.4); background: rgba(143,219,107,.08); }
+  .arrow { align-self: center; color: #6B739A; font-size: 24px; }
+  .pill { display: inline-block; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: rgba(217,184,108,.12); color: #F3DFA8; font-size: 22px; font-weight: 500; margin: 0 10px 12px 0; }
+  .stat { display: flex; gap: 46px; }
+  .stat div b { display: block; font-family: Fraunces, Georgia, serif; font-size: 50px; color: var(--gold); line-height: 1.05; }
+  .stat div span { font-size: 19px; color: var(--soft); }
+  .src { font-size: 15px; color: var(--mute); line-height: 1.4; }
+  .tag { display: inline-block; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); border: 1px solid rgba(170,185,255,.25); border-radius: 999px; padding: 4px 12px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { text-align: left; padding: 14px 16px; font-size: 22px; border-bottom: 1px solid rgba(170,185,255,.14); vertical-align: top; color: var(--soft); }
+  th { color: var(--gold); font-size: 17px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+  td:first-child { color: var(--ink); font-weight: 600; width: 22%; }
+  /* cover */
+  .duo { position: relative; display: flex; gap: 26px; align-items: center; }
+  .duo figure { position: relative; }
+  .duo figure img { width: 440px; height: 248px; }
+  .duo figcaption { margin-top: 12px; font-size: 19px; color: var(--soft); }
+  .duo figcaption b { color: var(--ink); }
+  .coin { position: absolute; top: -34px; left: 426px; width: 48px; height: 48px; z-index: 2; filter: drop-shadow(0 0 14px rgba(255,214,120,.8)); animation: hop 3.2s ease-in-out infinite; }
+  @keyframes hop { 0% { transform: translate(-90px, 40px) rotate(-10deg); opacity: 0; } 15% { opacity: 1; }
+                   50% { transform: translate(0, -18px) rotate(8deg); } 85% { opacity: 1; } 100% { transform: translate(90px, 40px) rotate(20deg); opacity: 0; } }
+  #dust { position: fixed; inset: 0; pointer-events: none; z-index: 5; mix-blend-mode: screen; }
+  /* chrome */
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 10px; padding: 10px; font: 14px Inter, sans-serif; color: #8C94B6; z-index: 10; }
+  #bar button { border: 1px solid rgba(217,184,108,.35); background: rgba(255,255,255,.04); border-radius: 8px; padding: 6px 12px; font: inherit; color: var(--ink); cursor: pointer; }
+  #notes { position: fixed; right: 16px; bottom: 56px; width: min(540px, 92vw); max-height: 48vh; overflow: auto; background: #10183A; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font: 16px/1.55 Inter, sans-serif; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.4); display: none; z-index: 11; }
+  #notes.on { display: block; }
+  aside { display: none; }
+  @media (prefers-reduced-motion: reduce) { .coin, .shimmer, .slide.on { animation: none; } #dust { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="stage">
+
+<!-- 0 · Cover (extra) -->
+<section class="slide">
+  <div class="eyebrow">402 Found · EmpowerHer x Stellar · Demo Day</div>
+  <h1 style="font-size:64px">Pocket money for your AI agent.<br><span class="shimmer">A shop it can pay.</span></h1>
+  <div class="duo" style="margin-top:64px">
+    <figure><img class="art" src="/deck/i7.jpg" alt="Elodie, drawn: smiling over a receipt, a small porcelain agent on her shoulder"><figcaption><b>Elodie Liu</b> · the wallet, the buyer side</figcaption></figure>
+    <img class="coin" src="/porcelain/coin.webp" alt="">
+    <figure><img class="art" src="/deck/i8.jpg" alt="Nera, drawn: in her porcelain shop as a coin drops into a bowl"><figcaption><b>Chinyere John-Nnah (Nera)</b> · the shop, the seller side</figcaption></figure>
+    <div class="grow" style="padding-left:30px">
+      <div class="stat" style="flex-direction:column;gap:22px">
+        <div><b>16</b><span>payments settled on Stellar testnet</span></div>
+        <div><b>10</b><span>pull requests delivered</span></div>
+        <div><b>5 · $0</b><span>stopped by the rules, nothing charged</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Two women, two time zones, one purchase</span><span>Stellar testnet · test money · numbers from our wallet, Nov 12–23</span></div>
+  <aside>(15 s) Hi, we're team 402 Found: Elodie and me, Nera. We give an AI agent pocket money with house rules, and we give a small shop a way to get paid by agents. Elodie built the wallet, I built the shop. Everything you'll see is real, on Stellar testnet: 16 payments settled, 10 pull requests delivered, and 5 times the rules said no, so nothing was charged.</aside>
+</section>
+
+<!-- 1 · Problem -->
+<section class="slide">
+  <div class="eyebrow">01 · Problem</div>
+  <div class="row grow" style="align-items:center;gap:60px">
+    <div style="width:760px">
+      <h2>Agents can buy.<br>They can’t pay.</h2>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="card" style="padding:20px 26px"><h3 style="margin:0">No account, no card</h3><p>An agent can’t sign up or type a card number.</p></div>
+        <div class="card" style="padding:20px 26px"><h3 style="margin:0">Too small for cards</h3><p>A five-cent job costs more in card fees than it earns.</p></div>
+        <div class="card" style="padding:20px 26px"><h3 style="margin:0">Your card isn’t safe there</h3><p>Hand it over and there’s no limit you can trust.</p></div>
+      </div>
+    </div>
+    <img class="art" src="/deck/i2.jpg" alt="The little porcelain agent stands outside a shop with empty hands" style="width:600px;height:338px">
+  </div>
+  <aside>(30 s) Agents are starting to do small jobs for us. But when a job costs money, the agent is stuck. It can't open an account or type a card number. A five-cent job is too small for card fees. And giving the agent your real card means no limit you can trust.</aside>
+</section>
+
+<!-- 2 · User -->
+<section class="slide">
+  <div class="eyebrow">02 · User</div>
+  <h2 style="max-width:1300px">Solo developers whose coding agent needs small paid jobs.</h2>
+  <div class="row grow" style="align-items:flex-start">
+    <div class="card grow">
+      <div class="tag" style="margin-bottom:16px">Meet Lina</div>
+      <p class="big" style="font-size:34px">Her app is still on ethers v5. Upgrading it by hand would eat her whole day. She’d let her agent do it, but she won’t hand it her card.</p>
+    </div>
+    <div class="card" style="width:520px">
+      <h3>Who we serve first</h3>
+      <p>The buyer: developers and the agents they run. They want no sign-ups, pay only for use, and limits they control.</p>
+      <p style="margin-top:14px">The shop proves the other side: a seller paid per request, with no billing work.</p>
+    </div>
+  </div>
+  <aside>(30 s) Our first user is a solo developer whose coding agent needs small paid jobs. Meet Lina. Her app still runs ethers version 5, and upgrading by hand would eat her whole day. She'd happily let her agent do it, but she won't give it her card. We serve the buyer first. My shop is the proof that a seller can get paid per request, with no billing work.</aside>
+</section>
+
+<!-- 3 · Solution -->
+<section class="slide">
+  <div class="eyebrow">03 · Solution</div>
+  <div class="row grow" style="align-items:center;gap:60px">
+    <div style="width:820px">
+      <h2>Pocket money, with house rules.</h2>
+      <p style="margin-bottom:22px">Lina writes her rules in one sentence:</p>
+      <div><span class="pill">$5 a month</span><span class="pill">at most $0.25 a payment</span><span class="pill">only these shops</span></div>
+      <p style="margin-top:22px">The wallet checks every payment in code before the agent signs. No AI model in the payment step. Over the cap, the agent <b style="color:var(--ink)">stops and asks</b>. A shop off the list is blocked.</p>
+    </div>
+    <img class="art" src="/deck/i4.jpg" alt="A porcelain coin purse with a note of house rules" style="width:560px;height:315px">
+  </div>
+  <aside>(30 s) Our answer is what parents do with a teenager: pocket money and house rules. Lina writes one sentence: five dollars a month, at most 25 cents a payment, only these shops. The wallet checks every payment in code before the agent signs, with no AI model in that step. If something costs more, the agent stops and asks her. A shop that isn't on her list is blocked.<br><br><b>If asked, for a non-technical person:</b> "It's like a prepaid card for a teenager with your rules on it. Every purchase has a receipt, and anything over the limit, they ask you first."</aside>
+</section>
+
+<!-- 4 · Demo -->
+<section class="slide">
+  <div class="eyebrow">04 · Demo · live</div>
+  <div class="row grow" style="align-items:center;gap:44px">
+    <img class="shot" src="/deck/s1.jpg" alt="One purchase, both sides: the wallet passes all three rules and pays; the engine shows 402, the codemod, the pull request and the settlement" style="width:900px">
+    <div class="grow">
+      <h2 style="font-size:46px">One purchase, both sides.</h2>
+      <p>Lina’s agent gets the job. It gets the price, checks her rules, signs for 5¢. The shop opens the pull request, then settles.</p>
+      <p style="margin-top:18px"><a href="https://402found-wallet.vercel.app/ws/job" target="_blank">Run it live →</a></p>
+      <p class="src" style="margin-top:22px">Backup run: <a href="https://github.com/haodaz/ethers-v5-demo/pull/9" target="_blank">pull request #9</a> · <a href="https://stellar.expert/explorer/testnet/tx/c01afd07e93275f3f50c0fcd9164eccb28f3165c112cc2014861aabc4d15ba7e" target="_blank">transaction on stellar.expert (testnet)</a></p>
+    </div>
+  </div>
+  <aside>(Demo, up to 3 min) Switch to the live wallet, Codemod job. Say: "Pressing Run only gives the agent the job. From here the agent does it by itself." Walk through: the 402 price, five cents; the three rules pass; the agent signs; my engine runs the codemod and opens the pull request; only then the payment settles. Open the pull request, then the transaction on stellar.expert and say "this is Stellar testnet". If the network is slow, stay on this slide: it's the same run.<br><br><b>If asked, "shouldn't the agent run the codemod itself?":</b> "It does: Run only hands over the job, the agent reads the price, checks the rules, signs and pays by itself. Next, our MCP server lets any coding agent find the shop and pay with no button at all."</aside>
+</section>
+
+<!-- 5 · How it works -->
+<section class="slide">
+  <div class="eyebrow">05 · How it works · x402 on Stellar</div>
+  <h2>Price first. Money last.</h2>
+  <div class="flow">
+    <div class="step"><b>Ask</b><span>agent calls the shop</span></div><div class="arrow">→</div>
+    <div class="step k"><b>402</b><span>price: 5¢</span></div><div class="arrow">→</div>
+    <div class="step"><b>Rules</b><span>checked in code</span></div><div class="arrow">→</div>
+    <div class="step"><b>Sign</b><span>exactly 5¢</span></div><div class="arrow">→</div>
+    <div class="step"><b>Work</b><span>pull request</span></div><div class="arrow">→</div>
+    <div class="step g"><b>Settle</b><span>USDC on Stellar</span></div>
+  </div>
+  <div class="row" style="margin-top:38px">
+    <div class="card grow"><h3>Rules in code</h3><p>Budget, cap and allowed shops, checked before any signature.</p></div>
+    <div class="card grow"><h3>An allowance on Stellar</h3><p>Granted on the USDC contract itself; it ends with the month.</p></div>
+    <div class="card grow"><h3>Paid on delivery</h3><p>The shop settles only after the pull request opens. A failed job is never charged.</p></div>
+  </div>
+  <aside>(30 s) Under the hood it's x402 on Stellar. The agent asks, the shop answers HTTP 402 with a price, the wallet checks the rules, the agent signs for exactly five cents, my engine does the work, and only then settles in USDC. Three layers each limit what can be lost: rules in code, an allowance on Stellar that ends with the month, and payment only on delivery.<br><br><b>If asked about security:</b> "No AI in the payment step: rules are checked in code before any signature. The allowance also lives on the USDC contract on Stellar and ends with the month, so even a bug in our app can't spend past it. And a failed job is never charged."</aside>
+</section>
+
+<!-- 6 · Why now -->
+<section class="slide">
+  <div class="eyebrow">06 · Why now · agents can pay</div>
+  <div class="row grow" style="align-items:center;gap:80px">
+    <div style="width:640px">
+      <div class="num shimmer">196 million</div>
+      <p class="big" style="margin-top:14px">x402 payments already settled, across 12 chains.</p>
+    </div>
+    <div class="grow">
+      <div class="num" style="font-size:74px">87%</div>
+      <p class="big" style="font-size:32px;margin-top:14px">of them worth between a hundredth of a cent and ten cents.</p>
+      <p style="margin-top:20px">Too small for cards. Just right for agents. What’s missing is the owner’s limit.</p>
+    </div>
+  </div>
+  <p class="src">Sources: Fireblocks, “The Agent Economy by the Numbers” (Nov 3, 2026): lifetime x402 transactions as of Nov 1, 2026, and Chainalysis data for the 16 months through September 2026.</p>
+  <aside>(30 s) Why now? Agents already pay. 196 million x402 payments have settled, and 87 percent of them were worth between a hundredth of a cent and ten cents. That's far too small for cards, and exactly the size of an agent's job. What's missing is the owner's control. That's our wallet.<br><br><b>If asked about market size:</b> "About 196 million x402 payments so far, 87 percent of them under ten cents (Fireblocks, Nov 2026). Every agent that pays needs an owner who sets limits: that's who we sell to."</aside>
+</section>
+
+<!-- 7 · Model -->
+<section class="slide">
+  <div class="eyebrow">07 · Model · who pays us</div>
+  <h2>Buyers pay for the control.</h2>
+  <div class="row">
+    <div class="card grow"><h3>Free</h3><p>While the agent spends under $5 a month.</p></div>
+    <div class="card grow" style="border-color:var(--gold)"><h3>$4 a month</h3><p>More rules, more than one agent, receipts you can export.</p></div>
+    <div class="card grow"><h3>Shops</h3><p>Paid per request in USDC, no billing work. Our codemod earns 5¢ a job.</p></div>
+  </div>
+  <div class="card" style="margin-top:34px;background:rgba(217,184,108,.1)">
+    <div class="tag" style="margin-bottom:12px">One line of math · illustrative</div>
+    <p class="big" style="font-size:38px">2,000 developers × $4 a month = <span style="color:var(--gold)">$8,000 a month</span></p>
+    <p style="margin-top:10px">To grow: more x402 shops for agents to buy from, and more paid jobs per agent each month.</p>
+  </div>
+  <aside>(30 s) We make money from the buyer side, because control is what they pay for. Free while your agent spends under five dollars a month; four dollars a month for more rules, more agents and receipts you can export. Illustrative math: two thousand developers at four dollars is eight thousand dollars a month. To grow, we need more shops for agents to buy from, and more paid jobs per agent.<br><br><b>If asked, one line:</b> "Give your agent pocket money, not your card."</aside>
+</section>
+
+<!-- 8 · Go-to-market -->
+<section class="slide">
+  <div class="eyebrow">08 · Go-to-market · two channels</div>
+  <h2>Go where agent builders already are.</h2>
+  <div class="row">
+    <div class="card grow"><div class="tag" style="margin-bottom:14px">Now</div><h3>Developer communities</h3><p>The live wallet, the repo and a one-minute clip on Stellar’s developer Discord and X.</p></div>
+    <div class="card grow"><div class="tag" style="margin-bottom:14px">Next</div><h3>An MCP server</h3><p>Any coding agent can pay x402 shops through the wallet, inside its owner’s rules.</p></div>
+  </div>
+  <div class="card" style="margin-top:30px">
+    <h3>First 10 users</h3>
+    <p>Maintainers of public repos still on ethers v5, reached one by one with a free check of their repo. The number we watch: first paid job completed.</p>
+  </div>
+  <aside>(30 s) Two channels. Now: developer communities, Stellar's Discord and X, with the live wallet, the code and a short clip. Next: an MCP server, so any coding agent can pay through the wallet inside its owner's rules. Our first ten users are maintainers of public repos still on ethers v5. We reach them one by one with a free check of their repo, and we watch one number: the first paid job completed.</aside>
+</section>
+
+<!-- 9 · Team -->
+<section class="slide">
+  <div class="eyebrow">09 · Team · why us</div>
+  <div class="row grow" style="align-items:center;gap:50px">
+    <div class="grow">
+      <h2>We built both sides, and they met in one payment.</h2>
+      <div class="row">
+        <div class="card grow"><h3>Elodie Liu</h3><p>The wallet: rules in code, x402 payment, the allowance on Stellar, receipts, the assistant. Deployment and video.</p></div>
+        <div class="card grow"><h3>Chinyere John-Nnah (Nera)</h3><p>The shop: an ethers v5 → v6 codemod, 11 transforms and 261 tests, delivered as a pull request behind a 402.</p></div>
+      </div>
+      <p style="margin-top:22px">Two time zones. One of us handed off at night, the other picked it up in the morning.</p>
+    </div>
+    <img class="art" src="/deck/i5.jpg" alt="Nera's porcelain corner shop on a bright street" style="width:440px;height:248px">
+  </div>
+  <aside>(30 s) Why us? We built both sides, and they met in one real payment. Elodie built the wallet: rules, payment, the on-chain allowance, receipts. I built the shop: a codemod with eleven transforms and 261 tests. We worked across two time zones: one of us handed off at night, the other picked it up in the morning.</aside>
+</section>
+
+<!-- 10 · Next steps -->
+<section class="slide">
+  <div class="eyebrow">10 · Next steps · our ask</div>
+  <div class="row grow" style="align-items:center;gap:60px">
+    <div class="grow">
+      <h2>Every line you saw came from a real payment.</h2>
+      <div class="row" style="margin-bottom:26px">
+        <div class="card grow"><h3>Next</h3><p>The MCP server. Three more x402 shops. Mainnet after a security review.</p></div>
+        <div class="card grow" style="border-color:var(--gold)"><h3>Our ask</h3><p>Introductions to agent-tool makers and API sellers on Stellar, and developers to try it.</p></div>
+      </div>
+      <p style="line-height:1.9">
+        Wallet · <a href="https://402found-wallet.vercel.app" target="_blank">402found-wallet.vercel.app</a> &nbsp; Engine · <a href="https://four02found-engine.onrender.com" target="_blank">four02found-engine.onrender.com</a><br>
+        Video · <a href="https://youtu.be/1BqJvxQohkI" target="_blank">youtu.be/1BqJvxQohkI</a> &nbsp; Code · <a href="https://github.com/Chinyereee/x402-Agent" target="_blank">github.com/Chinyereee/x402-Agent</a>
+      </p>
+    </div>
+  </div>
+  <div class="foot"><span>Team 402 Found · Elodie Liu and Chinyere John-Nnah</span><span>“Stellar” is a trademark of the Stellar Development Foundation; we’re independent and not affiliated.</span></div>
+  <aside>(30 s) Next: the MCP server, three more x402 shops, and mainnet after a security review. Our ask: introductions to agent-tool makers and API sellers on Stellar, and developers who want to try it. Every line you saw came from a real payment. Thank you.</aside>
+</section>
+
+</div>
+
+<div id="notes"></div>
+<div id="bar">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="nbtn">Notes (N)</button>
+  <button id="fbtn">Full screen (F)</button>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const notes = document.getElementById('notes');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.replace('#', ''), 10) || 1) - 1));
+  function fit() {
+    const s = Math.min(window.innerWidth / 1600, (window.innerHeight - 52) / 900) * 0.98;
+    stage.style.transform = `translate(-50%, calc(-50% - 22px)) scale(${s})`;
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    document.getElementById('count').textContent = i === 0 ? 'Cover' : `${i} / ${slides.length - 1}`;
+    const a = slides[i].querySelector('aside');
+    notes.textContent = a ? a.textContent.trim() : '';
+    history.replaceState(null, '', `#${i + 1}`);
+  }
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('nbtn').onclick = () => notes.classList.toggle('on');
+  document.getElementById('fbtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'n' || e.key === 'N') notes.classList.toggle('on');
+    if (e.key === 'f' || e.key === 'F') document.getElementById('fbtn').click();
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  addEventListener('hashchange', () => { const n = (parseInt(location.hash.replace('#', ''), 10) || 1) - 1; if (n !== i) show(n); });
+  addEventListener('resize', fit);
+  fit(); show(i);
+
+  // Falling gold dust, same feel as the wallet's night theme.
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = document.getElementById('dust'), ctx = c.getContext('2d');
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    let w, h; const size = () => { w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener('resize', size);
+    const P = Array.from({ length: 70 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: .5 + Math.random() * 1.6, vy: .15 + Math.random() * .4, s: .3 + Math.random(), p: Math.random() * 6.28, t: .6 + Math.random() * 1.4 }));
+    (function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of P) {
+        f.y += f.vy; f.x += Math.sin(t / 1800 + f.p) * f.s * .15;
+        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+        const a = .35 + .45 * (.5 + .5 * Math.sin(t / 700 * f.t + f.p));
+        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4);
+        g.addColorStop(0, `rgba(255,236,180,${a})`); g.addColorStop(.4, `rgba(230,190,100,${a * .6})`); g.addColorStop(1, 'rgba(230,190,100,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 4, 0, 6.29); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    })(0);
+  })();
+</script>
+</body>
+</html>

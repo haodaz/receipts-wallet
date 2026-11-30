@@ -57,7 +57,7 @@ export function RulesEditor({ initialText, services, confirmedAt }: { initialTex
             {busy ? "Saving…" : unchanged ? "Confirmed" : "Confirm these rules"}
           </button>
         </div>
-        {saved.at && <p className="muted small">In force since {new Date(saved.at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}.</p>}
+        {saved.at && <p className="muted small" suppressHydrationWarning>In force since {new Date(saved.at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}.</p>}
       </section>
     </div>
   );

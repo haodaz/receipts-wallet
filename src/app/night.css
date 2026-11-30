@@ -111,3 +111,7 @@ html[data-theme="dark"] .btn.ghost {
 html[data-theme="dark"] .btn.ghost:hover { background: rgba(217, 184, 108, 0.12); }
 html[data-theme="dark"] textarea { background: rgba(255, 255, 255, 0.04); }
 html[data-theme="dark"] pre.code { background: rgba(4, 7, 22, 0.7); color: #cfe0ff; }
+
+/* Receipt slips: links (pull request, transaction, "open") readable on the night paper. */
+html[data-theme="dark"] .rc-paper a, html[data-theme="dark"] .lv-tx { color: #F3DFA8; text-decoration-color: rgba(243, 223, 168, 0.55); }
+html[data-theme="dark"] .rc-paper a:hover, html[data-theme="dark"] .lv-tx:hover { color: #FFF3CF; }
